@@ -1,65 +1,149 @@
-import Image from "next/image";
+import { products } from "@/lib/data/products";
+import ProductCard from "@/components/ProductCard";
+import HeroSection from "@/components/HeroSection";
+import CategoryBar from "@/components/CategoryBar";
+import Footer from "@/components/Footer";
+import Link from "next/link";
+import { Sparkles, TrendingUp, Star, Truck, Shield, Clock, Gift } from "lucide-react";
 
 export default function Home() {
+  const featuredProducts = products.slice(0, 4);
+  const newArrivals = products.slice(2, 6);
+  const bestSellers = products.slice(0, 4);
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+      <HeroSection />
+      <CategoryBar />
+      
+      <div className="container mx-auto px-4 py-16 max-w-7xl">
+        {/* Trust Badges - Centered */}
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 max-w-4xl mx-auto">
+          {[
+            { icon: Truck, text: "Free Shipping", sub: "On orders $50+" },
+            { icon: Shield, text: "Secure Payment", sub: "100% protected" },
+            { icon: Clock, text: "24/7 Support", sub: "Always here" },
+            { icon: Gift, text: "Best Offers", sub: "Weekly deals" },
+          ].map((item, index) => (
+            <div key={index} className="bg-white rounded-xl p-4 shadow-sm hover:shadow-md transition flex items-center gap-3 justify-center">
+              <div className="bg-blue-100 p-3 rounded-full">
+                <item.icon className="w-6 h-6 text-blue-600" />
+              </div>
+              <div>
+                <p className="font-semibold text-gray-900">{item.text}</p>
+                <p className="text-sm text-gray-500">{item.sub}</p>
+              </div>
+            </div>
+          ))}
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+
+        {/* Featured Products - Centered */}
+        <section className="mb-20">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <Sparkles className="w-8 h-8 text-blue-600" />
+              <h2 className="text-4xl font-bold text-gray-900">Featured Products</h2>
+            </div>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Handpicked just for you, our most loved items</p>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
+            {featuredProducts.map((product) => (
+              <div key={product.id} className="w-full max-w-sm">
+                <ProductCard
+                  id={product.id}
+                  name={product.name}
+                  price={product.price}
+                  originalPrice={product.originalPrice}
+                  imageUrl={product.imageUrl}
+                  rating={product.rating}
+                  slug={product.slug}
+                />
+              </div>
+            ))}
+          </div>
+          
+          <div className="text-center mt-12">
+            <Link 
+              href="/products" 
+              className="inline-flex items-center gap-2 bg-blue-600 text-white px-8 py-4 rounded-full font-semibold hover:bg-blue-700 transition transform hover:scale-105 shadow-lg"
+            >
+              View All Products
+              <span className="text-xl">→</span>
+            </Link>
+          </div>
+        </section>
+
+        {/* Promo Banner - Centered */}
+        <section className="relative mb-20 overflow-hidden rounded-3xl bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600 max-w-5xl mx-auto">
+          <div className="absolute inset-0 bg-black opacity-10"></div>
+          <div className="relative z-10 px-8 py-20 text-white text-center">
+            <h2 className="text-5xl md:text-6xl font-bold mb-4">Summer Sale! 🔥</h2>
+            <p className="text-2xl md:text-3xl mb-10 text-blue-100">Get up to 50% off on selected items</p>
+            <button className="bg-white text-blue-600 px-12 py-4 rounded-full font-semibold hover:bg-gray-100 transition transform hover:scale-110 shadow-xl text-lg">
+              Shop Now
+            </button>
+          </div>
+        </section>
+
+        {/* New Arrivals - Centered */}
+        <section className="mb-20">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <TrendingUp className="w-8 h-8 text-green-600" />
+              <h2 className="text-4xl font-bold text-gray-900">New Arrivals</h2>
+            </div>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Fresh from the collection, be the first to own</p>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
+            {newArrivals.map((product) => (
+              <div key={product.id} className="w-full max-w-sm">
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  name={product.name}
+                  price={product.price}
+                  originalPrice={product.originalPrice}
+                  imageUrl={product.imageUrl}
+                  rating={product.rating}
+                  slug={product.slug}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Best Sellers - Centered */}
+        <section className="mb-20">
+          <div className="text-center mb-12">
+            <div className="flex items-center justify-center gap-2 mb-4">
+              <Star className="w-8 h-8 text-yellow-500 fill-yellow-500" />
+              <h2 className="text-4xl font-bold text-gray-900">Best Sellers</h2>
+            </div>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Most popular products this week</p>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 justify-items-center">
+            {bestSellers.map((product) => (
+              <div key={product.id} className="w-full max-w-sm">
+                <ProductCard
+                  key={product.id}
+                  id={product.id}
+                  name={product.name}
+                  price={product.price}
+                  originalPrice={product.originalPrice}
+                  imageUrl={product.imageUrl}
+                  rating={product.rating}
+                  slug={product.slug}
+                />
+              </div>
+            ))}
+          </div>
+        </section>
+      </div>
+      
+      <Footer />
     </div>
   );
 }
